@@ -19,17 +19,17 @@ const GasStationCard = ({ station, onClick }: GasStationCardProps) => {
     <motion.div
       whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
-      className="bg-white rounded-lg shadow-md p-6 cursor-pointer border border-gray-200 hover:shadow-lg transition-shadow"
+      className="bg-white rounded-lg shadow-md p-4 sm:p-6 cursor-pointer border border-gray-200 hover:shadow-lg transition-shadow flex flex-col gap-3 sm:gap-4 w-full max-w-full"
       onClick={onClick}
     >
-      <div className="flex justify-between items-start mb-4">
+  <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-3 sm:mb-4 gap-2 sm:gap-0">
         <div>
-          <h3 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+          <h3 className="text-base sm:text-lg font-semibold text-gray-900 flex items-center gap-2">
             {station.name}
             <button
               type="button"
               aria-label={isFavorite ? '즐겨찾기 해제' : '즐겨찾기 추가'}
-              className={`ml-1 text-xl transition-colors ${isFavorite ? 'text-yellow-400' : 'text-gray-300 hover:text-yellow-400'}`}
+              className={`ml-1 text-lg sm:text-xl transition-colors ${isFavorite ? 'text-yellow-400' : 'text-gray-300 hover:text-yellow-400'}`}
               onClick={e => {
                 e.stopPropagation();
                 if (isFavorite) {
@@ -118,10 +118,10 @@ const GasStationCard = ({ station, onClick }: GasStationCardProps) => {
         </div>
       </div>
 
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4">
         <div className="flex items-center space-x-1">
           <span className="text-yellow-400">★</span>
-          <span className="text-sm text-gray-700">
+          <span className="text-xs sm:text-sm text-gray-700">
             {station.rating.average.toFixed(1)} ({station.rating.count})
           </span>
         </div>
@@ -143,7 +143,7 @@ const GasStationCard = ({ station, onClick }: GasStationCardProps) => {
       </div>
 
       {todayHours && (
-        <div className="mt-3 pt-3 border-t border-gray-100">
+        <div className="mt-2 sm:mt-3 pt-2 sm:pt-3 border-t border-gray-100">
           <p className="text-xs text-gray-500">
             영업시간: {todayHours.is24Hours ? '24시간' : `${todayHours.open} - ${todayHours.close}`}
           </p>

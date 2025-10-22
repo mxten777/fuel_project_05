@@ -36,7 +36,78 @@ const HomePage = () => {
       setGasStations(data);
     }
     if (error) {
-  toast.error('주유소 데이터를 불러오는데 실패했습니다.');
+      // 샘플 데이터
+      const now = new Date().toISOString();
+      const sampleStations = [
+        {
+          id: 'sample1',
+          name: '샘플 SK주유소',
+          brand: 'SK' as const,
+          address: '서울시 강남구 역삼동',
+          coordinates: { latitude: 37.498, longitude: 127.027 },
+          contact: { phone: '02-1234-5678', website: 'https://skgas.com' },
+          businessHours: { '월요일': { open: '07:00', close: '23:00', is24Hours: false } },
+          prices: { regular: 1750, diesel: 1550, lastUpdated: now },
+          amenities: [
+            { id: 'a1', name: '세차장', icon: '', category: 'facility' as const },
+            { id: 'a2', name: '편의점', icon: '', category: 'convenience' as const },
+            { id: 'a3', name: 'ATM', icon: '', category: 'convenience' as const }
+          ],
+          services: [],
+          rating: { average: 4.5, count: 12 },
+          reviews: [],
+          images: [],
+          isOpen: true,
+          distance: 1.2,
+          updatedAt: now,
+          createdAt: now
+        },
+        {
+          id: 'sample2',
+          name: '샘플 GS칼텍스',
+          brand: 'GS' as const,
+          address: '서울시 서초구 서초동',
+          coordinates: { latitude: 37.484, longitude: 127.015 },
+          contact: { phone: '02-2345-6789', website: 'https://gscaltex.com' },
+          businessHours: { '월요일': { open: '06:00', close: '22:00', is24Hours: false } },
+          prices: { regular: 1720, diesel: 1530, lastUpdated: now },
+          amenities: [
+            { id: 'a2', name: '편의점', icon: '', category: 'convenience' as const },
+            { id: 'a3', name: 'ATM', icon: '', category: 'convenience' as const }
+          ],
+          services: [],
+          rating: { average: 4.2, count: 8 },
+          reviews: [],
+          images: [],
+          isOpen: true,
+          distance: 2.0,
+          updatedAt: now,
+          createdAt: now
+        },
+        {
+          id: 'sample3',
+          name: '샘플 현대오일뱅크',
+          brand: '현대오일뱅크' as const,
+          address: '서울시 송파구 잠실동',
+          coordinates: { latitude: 37.513, longitude: 127.102 },
+          contact: { phone: '02-3456-7890', website: 'https://hyundai-oilbank.com' },
+          businessHours: { '월요일': { open: '00:00', close: '23:59', is24Hours: true } },
+          prices: { regular: 1780, diesel: 1570, lastUpdated: now },
+          amenities: [
+            { id: 'a1', name: '세차장', icon: '', category: 'facility' as const }
+          ],
+          services: [],
+          rating: { average: 4.7, count: 20 },
+          reviews: [],
+          images: [],
+          isOpen: true,
+          distance: 3.5,
+          updatedAt: now,
+          createdAt: now
+        }
+      ];
+      setGasStations(sampleStations);
+      toast('실제 데이터 연동 전 샘플 주유소를 보여줍니다.', { icon: 'ℹ️', style: { background: '#f3f4f6', color: '#222' } });
     }
   }, [data, error, queryLoading, setGasStations, setLoading]);
 
@@ -181,22 +252,22 @@ const HomePage = () => {
         aria-label="빠른 액세스"
       >
         <h3 className="text-xl font-bold text-gray-900 mb-6">빠른 액세스</h3>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-          <div className="text-center p-6 hover:bg-gray-50 rounded-xl cursor-pointer transition-colors shadow-sm">
-            <div className="text-3xl mb-3">🗺️</div>
-            <span className="text-base text-gray-700 font-medium">지도에서 찾기</span>
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+          <div className="text-center p-4 sm:p-6 hover:bg-gray-50 rounded-xl cursor-pointer transition-colors shadow-sm flex flex-col items-center min-h-[90px] sm:min-h-[120px]">
+            <div className="text-2xl sm:text-3xl mb-2 sm:mb-3">🗺️</div>
+            <span className="text-sm sm:text-base text-gray-700 font-medium">지도에서 찾기</span>
           </div>
-          <div className="text-center p-6 hover:bg-gray-50 rounded-xl cursor-pointer transition-colors shadow-sm">
-            <div className="text-3xl mb-3">⭐</div>
-            <span className="text-base text-gray-700 font-medium">즐겨찾기</span>
+          <div className="text-center p-4 sm:p-6 hover:bg-gray-50 rounded-xl cursor-pointer transition-colors shadow-sm flex flex-col items-center min-h-[90px] sm:min-h-[120px]">
+            <div className="text-2xl sm:text-3xl mb-2 sm:mb-3">⭐</div>
+            <span className="text-sm sm:text-base text-gray-700 font-medium">즐겨찾기</span>
           </div>
-          <div className="text-center p-6 hover:bg-gray-50 rounded-xl cursor-pointer transition-colors shadow-sm">
-            <div className="text-3xl mb-3">🔔</div>
-            <span className="text-base text-gray-700 font-medium">가격 알림</span>
+          <div className="text-center p-4 sm:p-6 hover:bg-gray-50 rounded-xl cursor-pointer transition-colors shadow-sm flex flex-col items-center min-h-[90px] sm:min-h-[120px]">
+            <div className="text-2xl sm:text-3xl mb-2 sm:mb-3">🔔</div>
+            <span className="text-sm sm:text-base text-gray-700 font-medium">가격 알림</span>
           </div>
-          <div className="text-center p-6 hover:bg-gray-50 rounded-xl cursor-pointer transition-colors shadow-sm">
-            <div className="text-3xl mb-3">📊</div>
-            <span className="text-base text-gray-700 font-medium">가격 비교</span>
+          <div className="text-center p-4 sm:p-6 hover:bg-gray-50 rounded-xl cursor-pointer transition-colors shadow-sm flex flex-col items-center min-h-[90px] sm:min-h-[120px]">
+            <div className="text-2xl sm:text-3xl mb-2 sm:mb-3">📊</div>
+            <span className="text-sm sm:text-base text-gray-700 font-medium">가격 비교</span>
           </div>
         </div>
       </motion.section>

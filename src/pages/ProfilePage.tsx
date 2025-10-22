@@ -31,35 +31,35 @@ const ProfilePage = () => {
   };
 
   return (
-    <div className="max-w-md mx-auto mt-10 p-6 bg-white rounded shadow">
-      <h1 className="text-2xl font-bold mb-4">프로필</h1>
+  <div className="max-w-full sm:max-w-md mx-auto mt-6 sm:mt-10 p-4 sm:p-6 bg-white rounded shadow">
+  <h1 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">프로필</h1>
       {user ? (
         <div className="space-y-3">
           {editMode ? (
             <form onSubmit={handleEdit} className="space-y-2">
               <div>
-                <label className="block text-sm font-medium mb-1">이름</label>
+                <label className="block text-xs sm:text-sm font-medium mb-1">이름</label>
                 <input
                   type="text"
-                  className="w-full px-3 py-2 border rounded"
+                  className="w-full px-2 sm:px-3 py-2 border rounded text-base sm:text-sm"
                   value={name}
                   onChange={e => setName(e.target.value)}
                   required
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium mb-1">이메일</label>
+                <label className="block text-xs sm:text-sm font-medium mb-1">이메일</label>
                 <input
                   type="email"
-                  className="w-full px-3 py-2 border rounded"
+                  className="w-full px-2 sm:px-3 py-2 border rounded text-base sm:text-sm"
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                   required
                 />
               </div>
               <div className="flex gap-2 mt-2">
-                <button type="submit" className="px-4 py-2 rounded bg-green-600 text-white font-semibold hover:bg-green-700">저장</button>
-                <button type="button" className="px-4 py-2 rounded bg-gray-300 text-gray-700 font-semibold hover:bg-gray-400" onClick={() => setEditMode(false)}>취소</button>
+                <button type="submit" className="px-3 sm:px-4 py-2 rounded bg-green-600 text-white font-semibold hover:bg-green-700 text-sm sm:text-base">저장</button>
+                <button type="button" className="px-3 sm:px-4 py-2 rounded bg-gray-300 text-gray-700 font-semibold hover:bg-gray-400 text-sm sm:text-base" onClick={() => setEditMode(false)}>취소</button>
               </div>
             </form>
           ) : (
@@ -68,15 +68,15 @@ const ProfilePage = () => {
               <div><span className="font-semibold">이메일:</span> {user.email}</div>
               <div className="flex gap-2 mt-4">
                 <button
-                  className="px-4 py-2 rounded bg-blue-600 text-white font-semibold hover:bg-blue-700"
+                  className="px-3 sm:px-4 py-2 rounded bg-blue-600 text-white font-semibold hover:bg-blue-700 text-sm sm:text-base"
                   onClick={() => setEditMode(true)}
                 >정보 수정</button>
                 <button
-                  className="px-4 py-2 rounded bg-red-600 text-white font-semibold hover:bg-red-700"
+                  className="px-3 sm:px-4 py-2 rounded bg-red-600 text-white font-semibold hover:bg-red-700 text-sm sm:text-base"
                   onClick={handleLogout}
                 >로그아웃</button>
                 <button
-                  className="px-4 py-2 rounded bg-gray-600 text-white font-semibold hover:bg-gray-700"
+                  className="px-3 sm:px-4 py-2 rounded bg-gray-600 text-white font-semibold hover:bg-gray-700 text-sm sm:text-base"
                   onClick={handleWithdraw}
                 >회원 탈퇴</button>
               </div>

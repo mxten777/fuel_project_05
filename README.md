@@ -2,6 +2,42 @@
 
 실시간 유가 정보와 편의시설을 한눈에 비교할 수 있는 최고의 주유소 플랫폼입니다.
 
+## 🌐 실시간 배포 및 운영 자동화
+
+- **Vercel 프로덕션 배포:**
+	- 최신 코드는 Vercel에 자동 배포됩니다.
+	- 실제 서비스 URL: [https://fuel-project-05-cnkffvn3c-dongyeol-jungs-projects.vercel.app](https://fuel-project-05-cnkffvn3c-dongyeol-jungs-projects.vercel.app)
+	- 로컬에서 직접 배포하려면:
+		```bash
+		vercel --prod
+		```
+
+- **CI/CD 자동화 (GitHub Actions):**
+	- `.github/workflows/ci-cd.yml`에서 빌드/테스트/배포가 자동화됩니다.
+	- 커밋/푸시 시 자동으로 테스트 및 Vercel 배포가 실행됩니다.
+
+- **환경변수 관리:**
+	- Vercel 대시보드 또는 `.env` 파일에서 환경변수 설정 가능
+	- 예시: `VITE_API_URL`, `VITE_MAP_KEY` 등
+
+## 🧪 테스트 및 품질 관리
+
+- **테스트 자동화:**
+	- Jest, React Testing Library 기반 유닛/통합 테스트
+	- 커버리지 확인: `npm run test:coverage`
+	- 테스트 자동 실행: `npm run test:watch`
+
+- **접근성 검사:**
+	- Axe Core React로 접근성 자동 테스트
+	- 주요 컴포넌트/페이지 접근성 보장
+
+## 🛡️ 운영 및 모니터링
+
+- **에러/이벤트 모니터링:**
+	- Vercel Analytics 및 GitHub Actions 로그 활용
+	- 운영 환경에서 실시간 모니터링 가능
+
+
 ## 🚀 주요 기능
 
 - **실시간 유가 정보**: 주변 주유소의 최신 연료 가격 정보

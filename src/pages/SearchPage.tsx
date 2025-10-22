@@ -1,8 +1,8 @@
 const SearchPage = () => {
   return (
-    <div>
-      <h1 className="text-2xl font-bold mb-4">검색</h1>
-      <p>고급 검색 페이지</p>
+    <div className="max-w-full sm:max-w-2xl mx-auto px-2 sm:px-0 py-4 sm:py-8">
+      <h1 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">검색</h1>
+      <p className="text-base sm:text-lg text-gray-700">고급 검색 페이지</p>
     </div>
   );
 };

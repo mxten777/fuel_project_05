@@ -19,31 +19,30 @@ const Header = () => {
     <motion.header
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50"
+      className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50 pt-2 sm:pt-0"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          {/* 로고 및 메뉴 버튼 */}
-          <div className="flex items-center">
-            <button
-              onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500 lg:hidden"
-            >
-              <span className="sr-only">사이드바 열기</span>
-              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            </button>
-            
-            <Link to="/" className="flex items-center ml-4 lg:ml-0">
-              <span className="text-2xl">⛽</span>
-              <span className="ml-2 text-xl font-bold text-gray-900">
-                주유소 플랫폼
-              </span>
-            </Link>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="flex flex-row items-center h-16 w-full gap-2 sm:gap-0">
+          <button
+            onClick={() => setSidebarOpen(!sidebarOpen)}
+            className="p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500 lg:hidden"
+          >
+            <span className="sr-only">사이드바 열기</span>
+            <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+          <Link to="/" className="flex items-center ml-2 sm:ml-4 lg:ml-0">
+            <span className="text-2xl">⛽</span>
+            <span className="ml-2 text-xl font-bold text-gray-900 whitespace-nowrap">
+              주유소 플랫폼
+            </span>
+          </Link>
+          <div className="flex-grow" />
+          <div className="flex items-center gap-1 sm:hidden max-w-[120px] overflow-x-auto pr-2 flex-shrink flex-wrap">
+            <Button variant="ghost" size="sm">로그인</Button>
+            <Button variant="primary" size="sm">회원가입</Button>
           </div>
-
-          {/* 네비게이션 메뉴 */}
           <nav className="hidden md:flex space-x-8">
             {navigation.map((item) => {
               const isActive = location.pathname === item.href;
@@ -63,9 +62,7 @@ const Header = () => {
               );
             })}
           </nav>
-
-          {/* 사용자 메뉴 */}
-          <div className="flex items-center space-x-4">
+          <div className="hidden sm:flex items-center space-x-4">
             {isAuthenticated ? (
               <div className="flex items-center space-x-3">
                 <Link
@@ -75,7 +72,6 @@ const Header = () => {
                   <span className="sr-only">가격 알림</span>
                   🔔
                 </Link>
-                
                 <div className="relative">
                   <button className="flex items-center text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
                     <span className="sr-only">사용자 메뉴 열기</span>

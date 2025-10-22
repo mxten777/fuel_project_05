@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L, { Icon } from 'leaflet';
@@ -39,9 +39,9 @@ const MapPage = () => {
   }, []);
 
   return (
-    <div className="h-screen">
-      <h1 className="text-2xl font-bold mb-4">지도</h1>
-      <div className="h-96 rounded-lg overflow-hidden">
+    <div className="h-[calc(100vh-56px)] sm:h-screen px-2 sm:px-0 pt-3 sm:pt-6">
+      <h1 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">지도</h1>
+      <div className="h-72 sm:h-96 rounded-lg overflow-hidden">
         <MapContainer
           center={userPosition || defaultPosition}
           zoom={14}
