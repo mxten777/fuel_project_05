@@ -1,0 +1,1 @@
+import{j as s}from"./index-4eNw0amp.js";const t=()=>s.jsxs("div",{children:[s.jsx("h1",{className:"text-2xl font-bold mb-4",children:"즐겨찾기"}),s.jsx("p",{children:"즐겨찾는 주유소 목록"})]});export{t as default};

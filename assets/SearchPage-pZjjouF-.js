@@ -1,0 +1,1 @@
+import{j as s}from"./index-4eNw0amp.js";const x=()=>s.jsxs("div",{className:"max-w-full sm:max-w-2xl mx-auto px-2 sm:px-0 py-4 sm:py-8",children:[s.jsx("h1",{className:"text-xl sm:text-2xl font-bold mb-3 sm:mb-4",children:"검색"}),s.jsx("p",{className:"text-base sm:text-lg text-gray-700",children:"고급 검색 페이지"})]});export{x as default};
