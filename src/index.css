@@ -13,8 +13,32 @@ body {
   margin: 0;
   min-height: 100vh;
   background-color: #ffffff;
+  transition: background-color 0.3s ease;
+}
+
+.dark body {
+  background-color: #111827;
+  color: #f9fafb;
 }
 
 * {
   box-sizing: border-box;
+}
+
+/* 다크 모드 스크롤바 */
+.dark ::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #374151;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #6b7280;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
 }

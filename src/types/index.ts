@@ -55,6 +55,8 @@ export interface Service {
   price?: number;
   duration?: number;
   available: boolean;
+  icon: string;
+  category: 'automation' | 'payment' | 'service';
 }
 
 export interface Review {

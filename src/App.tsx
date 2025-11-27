@@ -1,5 +1,7 @@
+import { useEffect } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
+import { useUIStore } from './stores';
 import AppRouter from './router';
 
 // React Query 클라이언트 설정
@@ -14,6 +16,16 @@ const queryClient = new QueryClient({
 });
 
 function App() {
+  const { theme } = useUIStore();
+
+  useEffect(() => {
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [theme]);
+
   return (
     <QueryClientProvider client={queryClient}>
       <AppRouter />

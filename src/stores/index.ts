@@ -21,7 +21,7 @@ interface GasStationState {
   showFilters: boolean;
   
   // 액션
-  setGasStations: (stations: GasStation[]) => void;
+  setGasStations: (stations: GasStation[] | ((prev: GasStation[]) => GasStation[])) => void;
   setSelectedStation: (station: GasStation | null) => void;
   setSearchQuery: (query: string) => void;
   setFilters: (filters: Partial<SearchFilters>) => void;
@@ -54,7 +54,9 @@ export const useGasStationStore = create<GasStationState>()(
       showFilters: false,
 
       // 액션들
-      setGasStations: (stations) => set({ gasStations: stations }),
+      setGasStations: (stations) => set((state) => ({ 
+        gasStations: typeof stations === 'function' ? stations(state.gasStations) : stations 
+      })),
       
       setSelectedStation: (station) => set({ selectedStation: station }),
       
@@ -179,6 +181,7 @@ interface UIState {
     message: string;
     timestamp: number;
   }>;
+  notificationPermission: NotificationPermission;
   
   // 액션
   setTheme: (theme: 'light' | 'dark') => void;
@@ -186,6 +189,8 @@ interface UIState {
   addNotification: (notification: Omit<UIState['notifications'][0], 'id' | 'timestamp'>) => void;
   removeNotification: (id: string) => void;
   clearNotifications: () => void;
+  requestNotificationPermission: () => Promise<NotificationPermission>;
+  sendPushNotification: (title: string, options?: NotificationOptions) => void;
 }
 
 export const useUIStore = create<UIState>()(
@@ -194,6 +199,7 @@ export const useUIStore = create<UIState>()(
       theme: 'light',
       sidebarOpen: false,
       notifications: [],
+      notificationPermission: 'default',
 
       setTheme: (theme) => set({ theme }),
       
@@ -219,6 +225,37 @@ export const useUIStore = create<UIState>()(
       },
       
       clearNotifications: () => set({ notifications: [] }),
+
+      requestNotificationPermission: async () => {
+        if (!('Notification' in window)) {
+          return 'denied';
+        }
+        
+        const permission = await Notification.requestPermission();
+        set({ notificationPermission: permission });
+        return permission;
+      },
+
+      sendPushNotification: (title, options = {}) => {
+        const { notificationPermission } = get();
+        
+        if (notificationPermission === 'granted' && 'serviceWorker' in navigator) {
+          navigator.serviceWorker.ready.then((registration) => {
+            registration.showNotification(title, {
+              icon: '/icon-192.png',
+              badge: '/icon-192.png',
+              ...options,
+            });
+          });
+        } else if (notificationPermission === 'default') {
+          // 권한이 아직 요청되지 않은 경우
+          get().requestNotificationPermission().then((permission) => {
+            if (permission === 'granted') {
+              get().sendPushNotification(title, options);
+            }
+          });
+        }
+      },
     }),
     {
       name: 'ui-storage',
@@ -226,6 +263,7 @@ export const useUIStore = create<UIState>()(
       partialize: (state) => ({
         theme: state.theme,
         sidebarOpen: state.sidebarOpen,
+        notificationPermission: state.notificationPermission,
       }),
     }
   )

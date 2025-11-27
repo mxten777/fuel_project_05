@@ -39,9 +39,9 @@ const Header = () => {
             </span>
           </Link>
           <div className="flex-grow" />
-          <div className="flex items-center gap-1 sm:hidden max-w-[120px] overflow-x-auto pr-2 flex-shrink flex-wrap">
-            <Button variant="ghost" size="sm">로그인</Button>
-            <Button variant="primary" size="sm">회원가입</Button>
+          <div className="flex items-center gap-2 sm:hidden flex-1 justify-end pr-2">
+            <Button variant="ghost" size="sm" className="flex-1 min-w-0">로그인</Button>
+            <Button variant="primary" size="sm" className="flex-1 min-w-0">회원가입</Button>
           </div>
           <nav className="hidden md:flex space-x-8">
             {navigation.map((item) => {
